@@ -1,124 +1,1392 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta property="og:title" content="Giorgos Temponeras - Resume" />
-<meta property="og:description" content="Computer Science & Engineering projects, experience, and skills." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://giorgostemponeras.github.io" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name - Resume</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Georgios Temponeras — Computer Engineering &amp; Informatics</title>
+  <meta name="description" content="Portfolio and resume of Georgios Temponeras, Computer Engineering & Informatics (CEID, University of Patras) focusing on ML, GNNs for 6G, Big Data Streaming, HPC, and Network Security." />
+
+  <!-- Open Graph / Link Previews -->
+  <meta property="og:title" content="Georgios Temponeras — Resume & Portfolio" />
+  <meta property="og:description" content="CEID, University of Patras · ML, Graph Neural Networks for 6G, Big Data, HPC & Network Security." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://giorgostemponeras.github.io" />
+
+  <!-- Inline SVG Favicon (no extra file required) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%2338bdf8' font-family='monospace' font-weight='700' font-size='28'%3EGT%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts (graceful system fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #182235;
+      --border: #243044;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-2: #34d399;
+      --chip-bg: rgba(56, 189, 248, 0.1);
+      --chip-border: rgba(56, 189, 248, 0.25);
+      --badge-bg: rgba(52, 211, 153, 0.12);
+      --badge-border: rgba(52, 211, 153, 0.3);
+      --nav-bg: rgba(11, 17, 32, 0.82);
+      --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+      --radius: 14px;
+      --max-w: 1080px;
     }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-2: #059669;
+      --chip-bg: rgba(2, 132, 199, 0.08);
+      --chip-border: rgba(2, 132, 199, 0.22);
+      --badge-bg: rgba(5, 150, 105, 0.09);
+      --badge-border: rgba(5, 150, 105, 0.25);
+      --nav-bg: rgba(248, 250, 252, 0.86);
+      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      max-width: 800px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle hero backdrop glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(650px circle at 15% -5%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(500px circle at 90% 10%, rgba(52, 211, 153, 0.08), transparent 50%);
+      z-index: -1;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+
+    code, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 2.5rem 1rem;
+      padding: 0 1.25rem;
     }
-    header {
-      border-bottom: 1px solid #334155;
-      padding-bottom: 1.5rem;
-      margin-bottom: 2rem;
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    h1 { margin: 0 0 0.5rem 0; font-size: 2.25rem; letter-spacing: -0.025em; }
-    .subtitle { color: var(--accent); font-weight: 500; font-size: 1.1rem; }
-    .links { margin-top: 1rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    .links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
-    .links a:hover { color: var(--accent); text-decoration: underline; }
-    section { margin-bottom: 2.5rem; }
-    h2 { font-size: 1.3rem; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 0.25rem; margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .item { margin-bottom: 1.5rem; }
-    .item-header { display: flex; justify-content: space-between; align-items: baseline; }
-    .item-title { font-weight: 600; font-size: 1.1rem; }
-    .item-date { color: var(--muted); font-size: 0.875rem; }
-    .item-sub { color: var(--accent); font-size: 0.95rem; margin-bottom: 0.5rem; }
-    ul { margin: 0.5rem 0; padding-left: 1.25rem; color: #cbd5e1; }
-    li { margin-bottom: 0.4rem; }
-    .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
-    .tag { background: var(--card); padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.85rem; color: var(--accent); border: 1px solid #334155; font-family: monospace; }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .menu-btn { display: none; }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 2.75rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 4.8vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      margin: 0.85rem 0 0;
+      font-size: clamp(1.02rem, 1.9vw, 1.2rem);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-meta {
+      margin: 0.75rem 0 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-meta span, .hero-meta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+    }
+
+    .hero-meta a:hover { color: var(--accent); }
+
+    .hero-bio {
+      max-width: 72ch;
+      color: var(--text-soft);
+      font-size: 1.02rem;
+      margin: 0 0 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062133;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #041926;
+    }
+
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    [data-theme="light"] .btn-primary:hover { color: #ffffff; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Quick stats bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+
+    .stat-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.75rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 1.2rem;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Generic Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: var(--shadow);
+    }
+
+    /* Two-column layouts */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 0.24rem 0.6rem;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--accent);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+    }
+
+    .chip-neutral {
+      color: var(--text-soft);
+      background: var(--surface-2);
+      border-color: var(--border);
+      font-family: "Inter", sans-serif;
+      font-size: 0.8rem;
+    }
+
+    /* Featured Thesis Card */
+    .thesis-card {
+      border-left: 4px solid var(--accent-2);
+      position: relative;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 0.15rem;
+    }
+
+    .item-meta {
+      margin: 0.45rem 0 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .item-meta strong { color: var(--text-soft); font-weight: 600; }
+
+    .bullet-list {
+      margin: 0.75rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .bullet-list li { margin-bottom: 0.45rem; }
+    .bullet-list li:last-child { margin-bottom: 0; }
+    .bullet-list strong { color: var(--text); font-weight: 600; }
+    .bullet-list code {
+      font-size: 0.82em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Project Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .filter-btn {
+      padding: 0.44rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--chip-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card.hidden { display: none; }
+
+    .project-card:hover { transform: translateY(-2px); }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-2);
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+      align-self: flex-start;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .project-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .project-card .bullet-list {
+      flex: 1;
+      font-size: 0.89rem;
+    }
+
+    .project-footer {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Info List */
+    .info-row {
+      margin-bottom: 0.9rem;
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .info-row:last-child { margin-bottom: 0; }
+
+    .info-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a { color: var(--muted); font-weight: 500; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Optional scroll reveal (enabled via JS only) */
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal-ready.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .two-col,
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding-top: 2.5rem; }
+
+      .menu-btn { display: inline-grid; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0.5rem 1.25rem 1rem;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links li { width: 100%; }
+
+      .nav-links a {
+        display: block;
+        padding: 0.65rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links li:last-child a { border-bottom: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-ready { opacity: 1; transform: none; transition: none; }
+      .card:hover, .btn:hover { transform: none; }
+    }
+
+    /* Clean Print / PDF Export */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      body::before, .navbar, .hero-actions, .filter-bar, footer { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .card, .stat-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .project-card.hidden { display: flex !important; }
+      .reveal-ready { opacity: 1 !important; transform: none !important; }
+      a { color: #0f172a !important; }
+      .chip, .cat-tag, .status-pill {
+        border: 1px solid #94a3b8 !important;
+        background: transparent !important;
+        color: #0f172a !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Your Name</h1>
-    <div class="subtitle">Software Engineer / Developer</div>
-    <div class="links">
-      <a href="mailto:you@example.com">you@example.com</a>
-      <a href="https://github.com/username" target="_blank">GitHub</a>
-      <a href="https://linkedin.com/in/username" target="_blank">LinkedIn</a>
-      <a href="resume.pdf" download>Download PDF</a>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">GT</span>
+        <span>Georgios Temponeras</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>Passionate software developer focused on building scalable, performant systems and responsive applications. Strong foundation in computer engineering, system architecture, and modern software development.</p>
-  </section>
+  <main id="top">
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="tags">
-      <span class="tag">C / C++</span>
-      <span class="tag">Python</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">Linux</span>
-      <span class="tag">Git</span>
-      <span class="tag">SQL</span>
-      <span class="tag">Docker</span>
-    </div>
-  </section>
+    <!-- Hero / Profile -->
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          6G GNN Thesis in Progress &middot; CEID, University of Patras
+        </div>
 
-  <section id="projects">
-    <h2>Featured Projects</h2>
-    <div class="item">
-      <div class="item-header">
-        <span class="item-title">Project Name</span>
-        <span class="item-date">2026</span>
+        <h1>Georgios Temponeras</h1>
+        <p class="hero-subtitle">Computer Engineering &amp; Informatics Student &middot; ML, Big Data, HPC &amp; Network Security</p>
+
+        <div class="hero-meta">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Patras, Greece
+          </span>
+          <a href="tel:+306973941892">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            +30 697 394 1892
+          </a>
+          <a href="https://giorgostemponeras.github.io" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            GiorgosTemponeras.github.io
+          </a>
+          <!-- TODO: Uncomment and add your email address
+          <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a>
+          -->
+        </div>
+
+        <p class="hero-bio">
+          Computer Engineering &amp; Informatics student (CEID, University of Patras) focusing on Machine Learning, Graph Neural Networks for 6G, High-Performance Computing, Big Data Streaming and Big Data Management, Telecommunications Networks, and Network Security. Hands-on with Redpanda/Kafka–PySpark–MongoDB pipelines, out-of-core C/C++ parallel systems (OpenMP, MPI, CUDA), Debian server hardening, and full-stack web applications.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="resume.pdf" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download CV (PDF)
+          </a>
+
+          <a class="btn btn-secondary" href="https://github.com/GiorgosTemponeras" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            GitHub
+          </a>
+
+          <!-- TODO: Uncomment and insert your LinkedIn profile URL
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/YOUR_HANDLE" target="_blank" rel="noopener">
+            LinkedIn
+          </a>
+          -->
+
+          <!-- TODO: Uncomment and insert your email address
+          <a class="btn btn-secondary" href="mailto:YOUR_EMAIL@example.com">
+            Email Me
+          </a>
+          -->
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">14</div>
+            <div class="stat-label">Documented Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">6G / GNN</div>
+            <div class="stat-label">Undergraduate Thesis Focus</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">2.83M</div>
+            <div class="stat-label">CIC-IDS-2017 Rows Analyzed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Core Tracks: ML, Data, HPC, Sec</div>
+          </div>
+        </div>
       </div>
-      <div class="item-sub">Python • PostgreSQL • Docker</div>
-      <ul>
-        <li>Designed and implemented a high-throughput processing engine handling concurrent streams.</li>
-        <li>Optimized memory usage and execution time by 35% using efficient indexing algorithms.</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="item">
-      <div class="item-header">
-        <span class="item-title">Software Developer Intern</span>
-        <span class="item-date">2025 - Present</span>
+    <!-- Technical Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Technical Skills</h2>
+          <span class="section-sub">6 core categories</span>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card reveal">
+            <h3>Languages</h3>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">C</span>
+              <span class="chip">C++</span>
+              <span class="chip">GDScript</span>
+              <span class="chip">SQL</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">PHP</span>
+              <span class="chip">HTML/CSS</span>
+              <span class="chip">Bash</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3>AI, ML &amp; Time-Series</h3>
+            <div class="chips">
+              <span class="chip">PyTorch</span>
+              <span class="chip">GNNs</span>
+              <span class="chip">Optuna</span>
+              <span class="chip">Scikit-Learn</span>
+              <span class="chip">Pandas</span>
+              <span class="chip">NumPy</span>
+              <span class="chip">Hugging Face (sentence-transformers)</span>
+              <span class="chip">ARIMAX/SARIMA</span>
+              <span class="chip">LSTM</span>
+              <span class="chip">Google TimesFM</span>
+              <span class="chip">PCA</span>
+              <span class="chip">K-Means</span>
+              <span class="chip">DBSCAN</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3>Big Data &amp; HPC</h3>
+            <div class="chips">
+              <span class="chip">Apache Spark (PySpark Streaming, MLlib)</span>
+              <span class="chip">Redpanda/Kafka</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip">Docker</span>
+              <span class="chip">UXSIM</span>
+              <span class="chip">OpenMP</span>
+              <span class="chip">MPI</span>
+              <span class="chip">CUDA</span>
+              <span class="chip">SIMD</span>
+              <span class="chip">Out-of-Core Binary I/O</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3>Security &amp; SysAdmin</h3>
+            <div class="chips">
+              <span class="chip">Linux (Debian, Mint)</span>
+              <span class="chip">iptables</span>
+              <span class="chip">fail2ban</span>
+              <span class="chip">knockd</span>
+              <span class="chip">BIND9/RPZ</span>
+              <span class="chip">Scapy</span>
+              <span class="chip">tcpdump</span>
+              <span class="chip">netcat</span>
+              <span class="chip">OpenSSL (RSA, AES-256-CBC)</span>
+              <span class="chip">Apache2</span>
+              <span class="chip">MariaDB</span>
+              <span class="chip">Certbot</span>
+              <span class="chip">SSH</span>
+              <span class="chip">KVM</span>
+              <span class="chip">Git</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3>Web, App &amp; Game Dev</h3>
+            <div class="chips">
+              <span class="chip">React.js</span>
+              <span class="chip">Node.js/Express</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">WordPress</span>
+              <span class="chip">AJAX</span>
+              <span class="chip">Chart.js</span>
+              <span class="chip">Godot Engine</span>
+              <span class="chip">Tkinter</span>
+              <span class="chip">Matplotlib</span>
+              <span class="chip">Seaborn</span>
+              <span class="chip">UML/OOAD</span>
+              <span class="chip">Usability Testing</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3>Data Structures &amp; IR</h3>
+            <div class="chips">
+              <span class="chip">k-d Trees</span>
+              <span class="chip">QuadTrees</span>
+              <span class="chip">Range Trees</span>
+              <span class="chip">R-Trees</span>
+              <span class="chip">MinHash LSH</span>
+              <span class="chip">Inverted Index</span>
+              <span class="chip">VSM</span>
+              <span class="chip">TF-IDF</span>
+              <span class="chip">Cosine Similarity</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="item-sub">Company / Organization</div>
-      <ul>
-        <li>Engineered RESTful APIs and automated test suites for continuous integration pipelines.</li>
-        <li>Collaborated with cross-functional teams to deploy microservices reliably.</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <div class="item">
-      <div class="item-header">
-        <span class="item-title">B.S. in Computer Engineering</span>
-        <span class="item-date">Expected 2026</span>
+    <!-- Undergraduate Thesis & Research -->
+    <section id="research">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Undergraduate Thesis &amp; Research</h2>
+          <span class="section-sub">CEID &middot; ΙΝ.ΒΙ.Σ. / «ΑΘΗΝΑ»</span>
+        </div>
+
+        <article class="card thesis-card reveal">
+          <div class="item-top">
+            <h3 class="item-title">Prediction of SLA Violations in 6G Networks Using Graph Neural Networks</h3>
+            <span class="item-date">Sept 2026 – Present</span>
+          </div>
+          <p class="item-meta">
+            <strong>Supervisor:</strong> Assoc. Prof. Christos Verikoukis (CEID, Univ. of Patras) &nbsp;|&nbsp;
+            <strong>Co-Supervisor:</strong> Poulcheria Zervou (ΙΝ.ΒΙ.Σ. / «ΑΘΗΝΑ»)
+          </p>
+          <ul class="bullet-list">
+            <li><strong>6G Pipelines:</strong> Building preprocessing and evaluation pipelines (<code>coloran_pipeline_v2.py</code>, <code>plots_and_schedulers_v2.py</code>) on ColO-RAN for GNN-based SLA violation prediction.</li>
+            <li><strong>QoS Calibration:</strong> Calibrating slice-specific Quality-of-Service thresholds across eMBB, MTC, and URLLC network slices.</li>
+            <li><strong>Datasets:</strong> Benchmarking Sebnat ns-3/5G-LENA and GNNet datasets for latency, packet loss, and SLA ground-truth label availability.</li>
+          </ul>
+          <div class="chips" style="margin-top: 1rem;">
+            <span class="chip">Python</span>
+            <span class="chip">PyTorch</span>
+            <span class="chip">GNNs</span>
+            <span class="chip">ColO-RAN</span>
+          </div>
+        </article>
       </div>
-      <div class="item-sub">University Name</div>
-    </div>
-  </section>
+    </section>
 
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Projects</h2>
+          <span class="section-sub" id="project-count">Showing 14 of 14 projects</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (14)</button>
+          <button class="filter-btn" type="button" data-filter="selected" aria-pressed="false">Selected (4)</button>
+          <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security &amp; Infra (2)</button>
+          <button class="filter-btn" type="button" data-filter="data-ai" aria-pressed="false">Data, AI &amp; Algorithms (2)</button>
+          <button class="filter-btn" type="button" data-filter="web-sw" aria-pressed="false">Web, Software &amp; UX (6)</button>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- SELECTED PROJECTS (4) -->
+          <article class="card project-card reveal" data-category="selected">
+            <span class="cat-tag">Selected Project</span>
+            <h3 class="project-title">High-Performance Parallel Data Preprocessing Engine</h3>
+            <span class="project-date">June 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Out-of-Core:</strong> Built serial, SIMD, OpenMP, MPI, and CUDA versions of a two-phase scaler (StandardScaler, MinMaxScaler) for multi-GB binary float64 datasets beyond RAM.</li>
+              <li><strong>Parallelism:</strong> Implemented race-free OpenMP reductions, MPI row partitioning with collective merges, and block-level CPU–GPU CUDA transfers.</li>
+              <li><strong>Benchmarks:</strong> Measured speedup across threads, processes, and block sizes on the krylov100 HPC cluster; validated max/mean absolute error vs. Python/NumPy.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">C/C++</span><span class="chip">SIMD</span><span class="chip">OpenMP</span><span class="chip">MPI</span><span class="chip">CUDA</span><span class="chip">Out-of-Core I/O</span>
+              </div>
+              <!-- TODO: Replace with exact repo URL and uncomment
+              <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+              -->
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="selected">
+            <span class="cat-tag">Selected Project</span>
+            <h3 class="project-title">Real-Time Streaming Traffic Analytics</h3>
+            <span class="project-date">June 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Architecture:</strong> Connected a <code>kafka-python</code> producer fed by UXSIM (<code>vehicles_to_pandas()</code>) to a containerized Redpanda (Kafka-compatible) broker.</li>
+              <li><strong>Processing:</strong> Developed PySpark Structured Streaming consumers computing real-time per-link vehicle counts (<code>vcount</code>) and mean speeds (<code>vspeed</code>).</li>
+              <li><strong>Storage:</strong> Persisted raw events and metrics via MongoDB Spark Connector (<code>foreachBatch</code>, <code>append</code>) into <code>raw_data</code> and <code>stats</code> collections (<code>traffic</code> DB).</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">PySpark</span><span class="chip">Redpanda/Kafka</span><span class="chip">MongoDB</span><span class="chip">Docker</span><span class="chip">UXSIM</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="selected">
+            <span class="cat-tag">Selected Project</span>
+            <h3 class="project-title">5G Telecommunications Traffic Forecasting</h3>
+            <span class="project-date">Mar – June 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Modeling:</strong> Forecasted Internet, SMS, and Calls traffic on <code>milano_grid_5059_aggregated.csv</code> with ACF/PACF diagnostics and preprocessing pipelines.</li>
+              <li><strong>Benchmarking:</strong> Compared ARIMAX and SARIMA against an Optuna-tuned LSTM and Google TimesFM using MAE, RMSE, MAPE, and MASE metrics.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Optuna</span><span class="chip">Google TimesFM</span><span class="chip">ARIMA/SARIMA</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="selected">
+            <span class="cat-tag">Selected Project</span>
+            <h3 class="project-title">Network Intrusion Detection &amp; Cyber-Attack Analytics</h3>
+            <span class="project-date">Apr 2026</span>
+            <ul class="bullet-list">
+              <li><strong>EDA &amp; Selection:</strong> Cleaned the 2,830,743-row CIC-IDS-2017 dataset (<code>question1llm.py</code>), handling duplicates/imbalance and reducing 79 features to 47.</li>
+              <li><strong>Classification:</strong> Tuned Logistic Regression, Decision Trees, and Random Forest via Grid Search (val split vs. cross-validation; F1, confusion matrices).</li>
+              <li><strong>Clustering:</strong> Evaluated K-Means, Hierarchical, and DBSCAN with PCA visualization, Silhouette, and Davies-Bouldin indices against attack labels.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Python</span><span class="chip">Scikit-Learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">PCA</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <!-- SECURITY & INFRASTRUCTURE (2) -->
+          <article class="card project-card reveal" data-category="security">
+            <span class="cat-tag">Security &amp; Infrastructure</span>
+            <h3 class="project-title">Network Security &amp; Defense Infrastructure Lab</h3>
+            <span class="project-date">Oct – Dec 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Perimeter Defense:</strong> Deployed Debian VM controls (CEID Network Security Applications), configuring iptables NAT port forwarding, knockd port knocking, and TCP/UDP traffic validation using netcat and tcpdump.</li>
+              <li><strong>Intrusion &amp; DNS:</strong> Authored custom fail2ban regex jails protecting Joomla, Nextcloud, and Nginx; configured BIND9 DNS caching and RPZ filtering verified against Scapy-crafted DNS packet spoofing.</li>
+              <li><strong>Cryptography:</strong> Implemented OpenSSL hybrid encryption workflows combining RSA asymmetric key wrapping with AES-256-CBC.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Debian VMs</span><span class="chip">iptables</span><span class="chip">fail2ban</span><span class="chip">knockd</span><span class="chip">BIND9</span><span class="chip">Scapy</span><span class="chip">OpenSSL</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="security">
+            <span class="cat-tag">Security &amp; Infrastructure</span>
+            <h3 class="project-title">Remote WordPress / LAMP Web Stack Deployment</h3>
+            <span class="project-date">Dec 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Server Provisioning:</strong> Installed, configured, and deployed a full WordPress stack (Apache2, MariaDB, PHP) remotely via SSH on a Debian server, with automated TLS/HTTPS certificate issuance and renewal via Certbot.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Debian Linux</span><span class="chip">SSH</span><span class="chip">Apache2</span><span class="chip">MariaDB</span><span class="chip">PHP</span><span class="chip">Certbot</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- DATA, AI & ALGORITHMS (2) -->
+          <article class="card project-card reveal" data-category="data-ai">
+            <span class="cat-tag">Data, AI &amp; Algorithms</span>
+            <h3 class="project-title">Multidimensional Spatial Indexing &amp; Search (MDS-project-2025-26)</h3>
+            <span class="project-date">Mar 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Spatial Structures:</strong> Implemented k-d Trees, QuadTrees, Range Trees, and R-Trees in Python to index maritime trajectory records (<code>Sailing_Traffic_Clean.csv</code>) and benchmark multidimensional range query performance.</li>
+              <li><strong>Similarity Search:</strong> Combined spatial indexing with MinHash Locality-Sensitive Hashing (LSH) for scalable approximate similarity queries.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Python</span><span class="chip">R-Trees</span><span class="chip">k-d Trees</span><span class="chip">QuadTrees</span><span class="chip">Range Trees</span><span class="chip">MinHash LSH</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/MDS-project-2025-26" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="data-ai">
+            <span class="cat-tag">Data, AI &amp; Algorithms</span>
+            <h3 class="project-title">Information Retrieval &amp; Semantic Clustering Engine</h3>
+            <span class="project-date">2025 – 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Search &amp; Metrics:</strong> Built an inverted index and from-scratch Vector Space Model (VSM) on the Cystic Fibrosis collection (1,239 documents), implementing TF-IDF and alternative term weighting, cosine similarity, Precision/Recall/F1, Precision@k, and PR curves.</li>
+              <li><strong>Tuning &amp; Embeddings:</strong> Tuned <code>TfidfVectorizer</code> across 30+ configurations (<code>ngram_range</code>, <code>sublinear_tf</code>, <code>min_df</code>/<code>max_df</code>, <code>norm</code>) and benchmarked K-Means/Agglomerative clustering vs. dense Hugging Face embeddings (<code>all-MiniLM-L6-v2</code>) with 2D PCA.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Python</span><span class="chip">Scikit-Learn</span><span class="chip">Hugging Face</span><span class="chip">PCA</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <!-- WEB, SOFTWARE & INTERACTION (6) -->
+          <article class="card project-card reveal" data-category="web-sw">
+            <span class="cat-tag">Web, Software &amp; Interaction</span>
+            <h3 class="project-title">Open Course Aggregator &amp; Spark Recommendation System</h3>
+            <span class="project-date">2025 – 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Full-Stack &amp; Spark ML:</strong> Designed a horizontal MOOC aggregator with incremental harvesting connectors, Node.js/Express REST API, React.js search/filter/analytics UI, and PySpark MLlib TF-IDF + Cosine Similarity recommendations.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">React.js</span><span class="chip">Node.js/Express</span><span class="chip">PySpark MLlib</span><span class="chip">SQL/NoSQL</span><span class="chip">REST APIs</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="web-sw">
+            <span class="cat-tag">Web, Software &amp; Interaction</span>
+            <h3 class="project-title">University Thesis Support Web Platform</h3>
+            <span class="project-date">2024 – 2025</span>
+            <ul class="bullet-list">
+              <li><strong>Multi-Role Workflow:</strong> Built a collaborative app for Students, Instructors, and Secretariat covering topic assignment, committee invitations, drafts, grading protocols, and JSON bulk import, with AJAX loading, DB indexing, HTTP caching, responsive UI, Chart.js analytics, and a public XML/JSON feed.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">HTML</span><span class="chip">JavaScript</span><span class="chip">PHP/Node.js</span><span class="chip">AJAX</span><span class="chip">Chart.js</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="web-sw">
+            <span class="cat-tag">Web, Software &amp; Interaction</span>
+            <h3 class="project-title">2D Platformer Game</h3>
+            <span class="project-date">Dec 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Modular Gameplay:</strong> Engineered a 2D platformer (<code>player.gd</code>, <code>rock.gd</code>, <code>shooter_enemy.gd</code>, <code>enemy_spawner.gd</code>, <code>goal.gd</code>) featuring shooter/rock enemies, dynamic spawning, progressive difficulty scaling, sound effects, and developer cheat toggles.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Godot Engine</span><span class="chip">GDScript</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="web-sw">
+            <span class="cat-tag">Web, Software &amp; Interaction</span>
+            <h3 class="project-title">Mobile Usability Evaluation — ticketmaster.gr</h3>
+            <span class="project-date">Nov 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Empirical Study:</strong> Moderated a mobile usability study across 6 participants on ticketmaster.gr, collecting completion times, tap counts, and interaction errors to identify navigation and checkout friction points.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">Empirical UX Testing</span><span class="chip">Quantitative Task Metrics</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="web-sw">
+            <span class="cat-tag">Web, Software &amp; Interaction</span>
+            <h3 class="project-title">Personal Resume &amp; Portfolio Website</h3>
+            <span class="project-date">Aug 2026</span>
+            <ul class="bullet-list">
+              <li><strong>Deployment:</strong> Designed and deployed a personal resume website hosted on GitHub Pages consolidating academic projects, skills, and repository links.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">HTML</span><span class="chip">GitHub Pages</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/GiorgosTemponeras/GiorgosTemponeras.github.io" target="_blank" rel="noopener">GitHub Repository ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="web-sw">
+            <span class="cat-tag">Web, Software &amp; Interaction</span>
+            <h3 class="project-title">Software Engineering Lifecycle &amp; UML Architecture</h3>
+            <span class="project-date">2026</span>
+            <ul class="bullet-list">
+              <li><strong>Team Engineering:</strong> Executed iterative team deliverables (v0.1 → v1.0) covering requirements, UML modeling (Use Case, Robustness, Sequence, Domain Model, Class diagrams), Git workflows, and structured test cases.</li>
+            </ul>
+            <div class="project-footer">
+              <div class="chips">
+                <span class="chip">UML</span><span class="chip">OOAD</span><span class="chip">Git</span><span class="chip">Software Testing</span>
+              </div>
+              <!-- TODO: <div class="project-links"><a href="https://github.com/GiorgosTemponeras/REPO" target="_blank" rel="noopener">GitHub Repository ↗</a></div> -->
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Additional Info -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Education &amp; Additional Information</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="card reveal">
+            <div class="item-top">
+              <h3 class="item-title">Integrated Master (Diploma) in Computer Engineering &amp; Informatics</h3>
+              <!-- TODO: Add start year (e.g., 2021 – Present) -->
+              <span class="item-date">Present</span>
+            </div>
+            <p class="item-meta">
+              <strong>University of Patras</strong> &middot; Department of Computer Engineering &amp; Informatics (CEID)<br />
+              Patras, Greece
+            </p>
+            <p style="font-size: 0.92rem; color: var(--text-soft); margin: 0.65rem 0 1rem;">
+              <strong style="color: var(--text);">Thesis:</strong> Prediction of SLA Violations in 6G Networks Using Graph Neural Networks (Approved Oct 2026 – In Progress).
+            </p>
+            <span class="info-label">Selected Coursework</span>
+            <div class="chips" style="margin-top: 0.45rem;">
+              <span class="chip chip-neutral">Parallel Computing (HPC)</span>
+              <span class="chip chip-neutral">Big Data Streaming</span>
+              <span class="chip chip-neutral">Data Mining &amp; ML</span>
+              <span class="chip chip-neutral">Multidimensional Data Structures</span>
+              <span class="chip chip-neutral">Information Retrieval</span>
+              <span class="chip chip-neutral">Telecoms &amp; 5G</span>
+              <span class="chip chip-neutral">Network Security</span>
+              <span class="chip chip-neutral">Network Infrastructure</span>
+              <span class="chip chip-neutral">Software Engineering</span>
+              <span class="chip chip-neutral">Web Programming</span>
+              <span class="chip chip-neutral">Compilers</span>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="info-row">
+              <span class="info-label">Languages</span>
+              Greek (Native) &middot; English <!-- TODO: Add English level/certificate, e.g., (C2) -->
+            </div>
+            <div class="info-row">
+              <span class="info-label">Systems &amp; Tooling</span>
+              Dual-OS workflows (Linux Mint &amp; Windows), KVM/virt-manager virtualization, Docker, VS Code, PowerShell, hardware diagnostics &amp; system optimization.
+            </div>
+            <div class="info-row">
+              <span class="info-label">Technical Interests</span>
+              Applied ML for Telecoms (6G/RAN), Scalable Data Engineering, High-Performance Computing, Linux Security, Game Development.
+            </div>
+            <div class="info-row">
+              <span class="info-label">References</span>
+              Academic references available upon request.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Georgios Temponeras</span>
+      <div class="footer-links">
+        <a href="https://github.com/GiorgosTemponeras" target="_blank" rel="noopener">GitHub</a>
+        <a href="resume.pdf" download>PDF Resume</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Theme toggle with safe localStorage persistence
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+
+      const sunSVG = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        themeIcon.innerHTML = theme === "light" ? moonSVG : sunSVG;
+        try { localStorage.setItem("theme", theme); } catch (_) {}
+      }
+
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem("theme") || "dark"; } catch (_) {}
+      applyTheme(savedTheme);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
+      });
+
+      // Mobile nav toggle
+      const menuBtn = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+      menuBtn.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Project category filtering
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+      const projectCount = document.getElementById("project-count");
+      const total = projectCards.length;
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          let visible = 0;
+
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+
+          projectCards.forEach((card) => {
+            const show = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !show);
+            if (show) {
+              visible++;
+              card.classList.add("visible");
+            }
+          });
+
+          projectCount.textContent = `Showing ${visible} of ${total} projects`;
+        });
+      });
+
+      // Lightweight scroll reveal (graceful fallback if unsupported)
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        reveals.forEach((el) => el.classList.add("reveal-ready"));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach((el) => io.observe(el));
+      }
+    })();
+  </script>
 </body>
 </html>
